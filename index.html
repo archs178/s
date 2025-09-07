@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Until Then</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0b;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .background-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 300;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+            line-height: 0.9;
+        }
+
+        .subtitle-input {
+            background: transparent;
+            border: none;
+            color: #888;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-weight: 400;
+            text-align: center;
+            width: 100%;
+            margin-bottom: 4rem;
+            padding: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .subtitle-input:focus {
+            outline: none;
+            border-bottom-color: rgba(255, 255, 255, 0.3);
+            color: #bbb;
+        }
+
+        .subtitle-input::placeholder {
+            color: #555;
+        }
+
+        .date-section {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .date-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .date-input:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .time-card {
+            position: relative;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .time-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.05), 
+                transparent
+            );
+            transition: left 0.6s ease;
+        }
+
+        .time-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-4px);
+        }
+
+        .time-card:hover::before {
+            left: 100%;
+        }
+
+        .time-number {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .time-label {
+            font-size: 0.9rem;
+            color: #888;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .message-input {
+            background: transparent;
+            border: none;
+            color: #666;
+            font-size: 1rem;
+            font-style: italic;
+            text-align: center;
+            width: 100%;
+            padding: 1rem;
+            font-family: inherit;
+            transition: color 0.3s ease;
+        }
+
+        .message-input:focus {
+            outline: none;
+            color: #999;
+        }
+
+        .message-input::placeholder {
+            color: #444;
+        }
+
+        .floating-dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .dot {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: floatDot 8s ease-in-out infinite;
+        }
+
+        .dot:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .dot:nth-child(2) { top: 80%; left: 20%; animation-delay: 2s; }
+        .dot:nth-child(3) { top: 30%; right: 15%; animation-delay: 4s; }
+        .dot:nth-child(4) { bottom: 40%; right: 10%; animation-delay: 6s; }
+        .dot:nth-child(5) { top: 60%; left: 50%; animation-delay: 1s; }
+
+        @keyframes floatDot {
+            0%, 100% { 
+                opacity: 0.2; 
+                transform: translateY(0px) scale(1); 
+            }
+            50% { 
+                opacity: 0.8; 
+                transform: translateY(-20px) scale(1.5); 
+            }
+        }
+
+        @media (max-width: 640px) {
+            .countdown-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .container {
+                width: 95%;
+                padding: 0 1rem;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+
+        .title-input {
+            background: transparent;
+            border: none;
+            font-size: inherit;
+            font-weight: inherit;
+            color: transparent;
+            background: inherit;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            width: 100%;
+            font-family: inherit;
+            letter-spacing: inherit;
+            line-height: inherit;
+        }
+
+        .title-input:focus {
+            outline: none;
+        }
+
+        .title-input::placeholder {
+            background: linear-gradient(135deg, #555, #333);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-grid"></div>
+    
+    <div class="floating-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <div class="container">
+        <h1 class="main-title">
+            <input type="text" class="title-input" id="title" placeholder="until then" value="until then">
+        </h1>
+        
+        <input type="text" class="subtitle-input" id="subtitle" placeholder="waiting for something beautiful" value="waiting for something beautiful">
+        
+        <div class="date-section">
+            <input type="date" class="date-input" id="targetDate" value="2024-12-31">
+        </div>
+        
+        <div class="countdown-grid">
+            <div class="time-card">
+                <div class="time-number" id="days">0</div>
+                <div class="time-label">days</div>
+            </div>
+            <div class="time-card">
+                <div class="time-number" id="hours">0</div>
+                <div class="time-label">hours</div>
+            </div>
+            <div class="time-card">
+                <div class="time-number" id="minutes">0</div>
+                <div class="time-label">minutes</div>
+            </div>
+            <div class="time-card">
+                <div class="time-number" id="seconds">0</div>
+                <div class="time-label">seconds</div>
+            </div>
+        </div>
+        
+        <input type="text" class="message-input" id="message" placeholder="some moments are worth the wait" value="some moments are worth the wait">
+    </div>
+
+    <script>
+        function updateCountdown() {
+            const targetDate = new Date(document.getElementById('targetDate').value).getTime();
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            } else {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+            }
+        }
+
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Save inputs to localStorage
+        const inputs = document.querySelectorAll('input[id]');
+        inputs.forEach(input => {
+            // Load saved value
+            const saved = localStorage.getItem(input.id);
+            if (saved && input.id !== 'targetDate') {
+                input.value = saved;
+            } else if (saved && input.id === 'targetDate') {
+                input.value = saved;
+                updateCountdown();
+            }
+            
+            // Save on change
+            input.addEventListener('input', () => {
+                localStorage.setItem(input.id, input.value);
+                if (input.id === 'targetDate') updateCountdown();
+            });
+        });
+
+        // Smooth focus transitions
+        const textInputs = document.querySelectorAll('input[type="text"]');
+        textInputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.style.transition = 'all 0.3s ease';
+            });
+        });
+    </script>
+</body>
+</html>
